@@ -45,7 +45,7 @@
     if (mq.addEventListener) mq.addEventListener('change', paint);
   })();
 
-  /* ======= MOBILE MENU ======= */
+  (function () { var btn=$('#stylebtn'); if(!btn)return; var mode='code'; try{mode=localStorage.getItem('site-style')||'code'}catch(e){} function paint(){root.setAttribute('data-style',mode);btn.title=mode==='code'?'Switch to classic style':'Switch to code style';btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(mode==='code'))} paint();btn.addEventListener('click',function(){mode=mode==='code'?'classic':'code';try{localStorage.setItem('site-style',mode)}catch(e){}paint()}) })();  /* ======= MOBILE MENU ======= */
   (function () {
     var btn = $('#menubtn'), drawer = $('#mdrawer');
     if (!btn || !drawer) return;
