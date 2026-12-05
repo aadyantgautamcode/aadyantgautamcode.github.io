@@ -45,7 +45,30 @@
     if (mq.addEventListener) mq.addEventListener('change', paint);
   })();
 
-  (function () { var btn=$('#stylebtn'); if(!btn)return; var mode='code'; try{mode=localStorage.getItem('site-style')||'code'}catch(e){} function paint(){root.setAttribute('data-style',mode);btn.title=mode==='code'?'Switch to classic style':'Switch to code style';btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(mode==='code'))} paint();btn.addEventListener('click',function(){mode=mode==='code'?'classic':'code';try{localStorage.setItem('site-style',mode)}catch(e){}paint()}) })();  /* ======= MOBILE MENU ======= */
+  /* ======= CODE ACCENT ======= */
+  (function () {
+    var btn = $('#stylebtn');
+    if (!btn) return;
+    var palettes = {
+      green: { accent: '#9be870', blue: '#82d9a2', purple: '#c792ea', cyan: '#89ddff' },
+      amber: { accent: '#ffc66d', blue: '#e5c07b', purple: '#c792ea', cyan: '#61afef' }
+    };
+    var palette = 'green';
+    try { palette = localStorage.getItem('code-palette') === 'amber' ? 'amber' : 'green'; } catch (e) {}
+    function paint() {
+      var colors = palettes[palette];
+      Object.keys(colors).forEach(function (name) { root.style.setProperty('--' + name, colors[name]); });
+      btn.title = palette === 'green' ? 'Switch code accent to amber' : 'Switch code accent to green';
+      btn.setAttribute('aria-label', btn.title);
+      btn.setAttribute('aria-pressed', String(palette === 'amber'));
+    }
+    paint();
+    btn.addEventListener('click', function () {
+      palette = palette === 'green' ? 'amber' : 'green';
+      try { localStorage.setItem('code-palette', palette); } catch (e) {}
+      paint();
+    });
+  })();  /* ======= MOBILE MENU ======= */
   (function () {
     var btn = $('#menubtn'), drawer = $('#mdrawer');
     if (!btn || !drawer) return;
